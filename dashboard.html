@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusHub Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h2>🎓 CampusHub</h2>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <main class="dashboard">
+
+    <section class="welcome">
+      <h1>Admin Dashboard</h1>
+      <p>Welcome back! Manage your academic platform from here.</p>
+    </section>
+
+    <section class="stats">
+
+      <div class="stat-card">
+        <span>📚</span>
+        <h3 id="courseCount">0</h3>
+        <p>Total Courses</p>
+      </div>
+
+      <div class="stat-card">
+        <span>📄</span>
+        <h3 id="resourceCount">0</h3>
+        <p>Learning Resources</p>
+      </div>
+
+      <div class="stat-card">
+        <span>📢</span>
+        <h3 id="announcementCount">0</h3>
+        <p>Announcements</p>
+      </div>
+
+      <div class="stat-card">
+        <span>🗓️</span>
+        <h3 id="timetableCount">0</h3>
+        <p>Timetable Entries</p>
+      </div>
+
+    </section>
+
+    <section class="management">
+
+      <h2>Content Management</h2>
+
+      <div class="management-grid">
+
+        <a href="#" class="management-card">
+          <span>📚</span>
+          <h3>Manage Courses</h3>
+          <p>Add, edit and organise courses.</p>
+        </a>
+
+        <a href="#" class="management-card">
+          <span>📄</span>
+          <h3>Manage Resources</h3>
+          <p>Upload PDFs, notes and textbooks.</p>
+        </a>
+
+        <a href="#" class="management-card">
+          <span>📢</span>
+          <h3>Announcements</h3>
+          <p>Publish academic updates.</p>
+        </a>
+
+        <a href="#" class="management-card">
+          <span>🗓️</span>
+          <h3>Timetable</h3>
+          <p>Manage lecture schedules.</p>
+        </a>
+
+      </div>
+
+    </section>
+
+    <p id="dashboardMessage"></p>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="dashboard.js"></script>
+
+</body>
+</html>

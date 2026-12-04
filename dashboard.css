@@ -1,0 +1,146 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f9fc;
+  color: #142c4d;
+}
+
+.topbar {
+  background: #142c4d;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h2 {
+  font-size: 21px;
+}
+
+.topbar button {
+  background: white;
+  color: #142c4d;
+  border: none;
+  padding: 10px 17px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard {
+  width: min(1100px, 90%);
+  margin: 35px auto;
+}
+
+.welcome {
+  margin-bottom: 30px;
+}
+
+.welcome h1 {
+  font-size: 28px;
+  margin-bottom: 9px;
+}
+
+.welcome p {
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 45px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.stat-card span,
+.management-card span {
+  font-size: 26px;
+}
+
+.stat-card h3 {
+  font-size: 28px;
+  margin: 14px 0 5px;
+}
+
+.stat-card p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.management h2 {
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+.management-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.management-card {
+  background: white;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  padding: 24px;
+  text-decoration: none;
+  color: #142c4d;
+  transition: 0.2s;
+}
+
+.management-card:hover {
+  border-color: #2563eb;
+  transform: translateY(-3px);
+}
+
+.management-card h3 {
+  margin: 13px 0 8px;
+}
+
+.management-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#dashboardMessage {
+  margin-top: 25px;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+@media (max-width: 850px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .dashboard {
+    width: 92%;
+  }
+
+  .welcome h1 {
+    font-size: 24px;
+  }
+
+  .stats,
+  .management-grid {
+    grid-template-columns: 1fr;
+  }
+}
