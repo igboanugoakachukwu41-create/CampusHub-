@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CampusHub - Academic resources, lecture updates, notes and assignments for ESUT students.">
+    <meta name="theme-color" content="#142c4d">
+
+    <title>CampusHub | Academic Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="home">
+
+        <a href="index.html" class="brand">
+            <span class="logo">🎓</span>
+            <span>CampusHub</span>
+        </a>
+
+        <button class="ham"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="main-nav">
+            ☰
+        </button>
+
+        <nav class="nav" id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="resources.html">Resources</a>
+            <a href="updates.html">Updates</a>
+            <a href="about.html">About</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="intro">
+                    YOUR FACULTY ACADEMIC HUB
+                </span>
+
+                <h1>
+                    Your academic life,
+                    <span>organised.</span>
+                </h1>
+
+                <p class="hero-text">
+                    Lecture updates, study materials, assignments
+                    and everything you need to stay ahead.
+                </p>
+
+                <div class="search-box">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search courses, notes and resources..."
+                        aria-label="Search academic resources"
+                    >
+                </div>
+
+                <p class="search-feedback"
+                    id="search-feedback"
+                    aria-live="polite"></p>
+
+            </div>
+
+            <div class="hero-decoration">
+                <div class="decoration-card">
+                    <span>📚</span>
+                    <p>Learn. Prepare. Succeed.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RESOURCE SHORTCUTS -->
+        <section class="section resources-section" id="resources">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR LEARNING SPACE</span>
+                    <h2>Welcome, students 👋</h2>
+                    <p>Everything you need to stay academically prepared.</p>
+                </div>
+            </div>
+
+            <div class="resource-grid">
+
+                <a href="resources.html"
+                    class="resource-card searchable"
+                    data-search="lecture notes course materials documents">
+
+                    <div class="resource-icon blue">📖</div>
+
+                    <h3>Lecture Notes</h3>
+
+                    <p>Access lecture notes and course materials.</p>
+
+                    <span class="card-link">Explore notes →</span>
+
+                </a>
+
+                <a href="resources.html#assignments"
+                    class="resource-card searchable"
+                    data-search="assignments questions solutions textbook">
+
+                    <div class="resource-icon purple">📝</div>
+
+                    <h3>Assignments</h3>
+
+                    <p>Find assignment questions and explanations.</p>
+
+                    <span class="card-link">View assignments →</span>
+
+                </a>
+
+                <a href="updates.html"
+                    class="resource-card searchable"
+                    data-search="timetable lectures schedule academic dates">
+
+                    <div class="resource-icon orange">📅</div>
+
+                    <h3>Timetable</h3>
+
+                    <p>Keep track of lectures and academic schedules.</p>
+
+                    <span class="card-link">View updates →</span>
+
+                </a>
+
+                <a href="resources.html#pdf-library"
+                    class="resource-card searchable"
+                    data-search="pdf library downloads resources textbooks">
+
+                    <div class="resource-icon green">📂</div>
+
+                    <h3>PDF Library</h3>
+
+                    <p>Access available reading materials and PDFs.</p>
+
+                    <span class="card-link">Explore library →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- COURSES -->
+        <section class="section courses-section" id="courses">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">ACADEMIC DEPARTMENT</span>
+                    <h2>Computer Science</h2>
+                    <p>Explore your available course materials.</p>
+                </div>
+
+                <span class="level-badge">100 Level</span>
+
+            </div>
+
+            <div class="course-grid">
+
+                <article class="course-card searchable"
+                    data-search="computer science csc programming">
+
+                    <div class="course-top">
+                        <span class="course-icon">💻</span>
+                        <span class="course-tag">100L</span>
+                    </div>
+
+                    <h3>Computer Science Courses</h3>
+
+                    <p>Lecture notes, resources and course updates.</p>
+
+                    <a href="courses.html">Explore materials →</a>
+
+                </article>
+
+                <article class="course-card searchable"
+                    data-search="mathematics math calculations">
+
+                    <div class="course-top">
+                        <span class="course-icon">📐</span>
+                        <span class="course-tag">100L</span>
+                    </div>
+
+                    <h3>Mathematics</h3>
+
+                    <p>Study resources and worked explanations.</p>
+
+                    <a href="courses.html">Explore materials →</a>
+
+                </article>
+
+                <article class="course-card searchable"
+                    data-search="physics mechanics electricity">
+
+                    <div class="course-top">
+                        <span class="course-icon">⚛️</span>
+                        <span class="course-tag">100L</span>
+                    </div>
+
+                    <h3>Physics</h3>
+
+                    <p>Lecture resources and academic materials.</p>
+
+                    <a href="courses.html">Explore materials →</a>
+
+                </article>
+
+            </div>
+
+            <p class="disclaimer">
+                Illustrative course categories. Actual departmental course
+                allocations will be verified before publication.
+            </p>
+
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+        <section class="section updates-section" id="updates">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">STAY INFORMED</span>
+                    <h2>Latest announcements</h2>
+                    <p>Keep up with what's happening academically.</p>
+                </div>
+
+                <a href="updates.html" class="view-all">View all →</a>
+
+            </div>
+
+            <div class="announcement-grid">
+
+                <article class="announcement-card searchable"
+                    data-search="lecture update venue time announcement">
+
+                    <span class="announcement-label lecture-label">
+                        LECTURE UPDATE
+                    </span>
+
+                    <h3>Lecture information</h3>
+
+                    <p>
+                        Important lecture venue and time updates
+                        will be published here.
+                    </p>
+
+                    <span class="announcement-date">Sample announcement</span>
+
+                </article>
+
+                <article class="announcement-card searchable"
+                    data-search="new materials pdf notes resources">
+
+                    <span class="announcement-label material-label">
+                        NEW MATERIAL
+                    </span>
+
+                    <h3>New study materials</h3>
+
+                    <p>
+                        Newly available course notes and resources
+                        will appear here.
+                    </p>
+
+                    <span class="announcement-date">Sample announcement</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ASSIGNMENTS -->
+        <section class="section assignment-section" id="assignments">
+
+            <div class="assignment-content">
+
+                <div>
+                    <span class="eyebrow">LEARN STEP BY STEP</span>
+
+                    <h2>Assignments made easier.</h2>
+
+                    <p>
+                        Find textbook questions, assignment materials
+                        and detailed explanations to help you understand
+                        your coursework.
+                    </p>
+                </div>
+
+                <a href="resources.html#assignments" class="primary-btn">
+                    Explore resources →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="about">
+
+        <div class="footer-brand">
+            <a href="about.html">
+                <span>🎓 CampusHub</span>
+            </a>
+
+            <p>
+                Making academic information easier to access.
+            </p>
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="year"></span> CampusHub.
+                Built for students.
+            </p>
+
+            <p>ESUT · Faculty of Physical Sciences</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

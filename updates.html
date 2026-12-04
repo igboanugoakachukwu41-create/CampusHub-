@@ -1,0 +1,1186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stay updated with CampusHub lecture announcements, assignments, quizzes, tests and academic timetables.">
+  <title>Academic Updates | CampusHub</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #142c4d;
+      --blue: #2563eb;
+      --light-blue: #eff6ff;
+      --background: #f7f9fc;
+      --white: #ffffff;
+      --muted: #64748b;
+      --border: #e5eaf1;
+      --green: #15803d;
+      --orange: #c2410c;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      margin-right: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: #dbeafe;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: linear-gradient(135deg, #142c4d, #1e4778);
+      color: white;
+      padding: 65px 0;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      color: #dbeafe;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 43px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      max-width: 570px;
+      font-size: 15px;
+    }
+
+    /* MAIN */
+
+    main {
+      padding: 45px 0 70px;
+    }
+
+    .section-heading {
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      font-size: 23px;
+      margin-bottom: 5px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* QUICK NAVIGATION */
+
+    .category-section {
+      margin-bottom: 45px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .category-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s;
+      color: var(--navy);
+    }
+
+    .category-card:hover,
+    .category-card.selected {
+      border-color: var(--blue);
+      background: var(--light-blue);
+      transform: translateY(-2px);
+    }
+
+    .category-icon {
+      width: 43px;
+      height: 43px;
+      background: var(--light-blue);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 21px;
+      margin-bottom: 13px;
+    }
+
+    .category-card h3 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .category-card p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* FILTER BAR */
+
+    .updates-section {
+      margin-bottom: 45px;
+      scroll-margin-top: 95px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: 9px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    /* UPDATE CARDS */
+
+    .updates-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .update-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .update-card[hidden] {
+      display: none;
+    }
+
+    .update-summary {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .update-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .update-summary::after {
+      content: "+";
+      color: var(--blue);
+      font-size: 23px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    details[open] .update-summary::after {
+      content: "−";
+    }
+
+    .update-card[open] .update-summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .update-main {
+      min-width: 0;
+    }
+
+    .update-labels {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .tag-assignment {
+      color: #1d4ed8;
+      background: #dbeafe;
+    }
+
+    .tag-lecture {
+      color: #15803d;
+      background: #dcfce7;
+    }
+
+    .tag-quiz {
+      color: #7e22ce;
+      background: #f3e8ff;
+    }
+
+    .tag-test {
+      color: #c2410c;
+      background: #ffedd5;
+    }
+
+    .tag-general {
+      color: #475569;
+      background: #f1f5f9;
+    }
+
+    .tag-sample {
+      color: #92400e;
+      background: #fef3c7;
+    }
+
+    .update-date {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .update-summary h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .update-summary p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .update-details {
+      padding: 20px;
+    }
+
+    .update-details p {
+      color: #475569;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .update-details h4 {
+      font-size: 14px;
+      margin: 15px 0 8px;
+    }
+
+    .update-details ul {
+      padding-left: 20px;
+      margin-bottom: 15px;
+      color: #475569;
+      font-size: 13px;
+    }
+
+    .update-details li {
+      margin-bottom: 6px;
+    }
+
+    .update-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      background: var(--background);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 15px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .update-meta strong {
+      color: var(--navy);
+    }
+
+    .resource-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue);
+      color: white;
+      padding: 11px 17px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.2s;
+      margin-top: 5px;
+    }
+
+    .resource-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    /* TIMETABLE */
+
+    .timetable-section {
+      margin-bottom: 45px;
+      scroll-margin-top: 95px;
+    }
+
+    .timetable-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .timetable-placeholder {
+      background: var(--light-blue);
+      border-radius: 9px;
+      padding: 25px 15px;
+      text-align: center;
+    }
+
+    .timetable-placeholder .icon {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .timetable-placeholder h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .timetable-placeholder p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 440px;
+      margin: auto;
+    }
+
+    /* EMPTY STATES */
+
+    .empty-state {
+      background: white;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 35px 20px;
+      text-align: center;
+    }
+
+    .empty-state .icon {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--navy);
+      color: white;
+      padding: 35px 0 20px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .footer-brand h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .footer-brand p {
+      color: #cbd5e1;
+      font-size: 13px;
+      max-width: 300px;
+    }
+
+    .footer-links h4 {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #cbd5e1;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .copyright {
+      border-top: 1px solid #334b68;
+      padding-top: 17px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navbar {
+        min-height: 65px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 5%;
+        gap: 18px;
+        border-top: 1px solid #334b68;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links a {
+        font-size: 15px;
+      }
+
+      .hero {
+        padding: 50px 0;
+      }
+
+      main {
+        padding: 35px 0 55px;
+      }
+
+      .category-grid {
+        gap: 11px;
+      }
+
+      .category-card {
+        padding: 15px;
+      }
+
+      .update-summary {
+        padding: 16px;
+      }
+
+      .update-details {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-bar {
+        gap: 7px;
+      }
+
+      .filter-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="container navbar">
+
+      <a href="index.html" class="logo">
+        <span>🎓</span> CampusHub
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="updates.html" class="active">Updates</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container hero-content">
+
+      <span class="hero-badge">Stay informed • Stay prepared</span>
+
+      <h1>Academic Updates & Announcements</h1>
+
+      <p>
+        Stay up to date with lecture schedules, assignment announcements,
+        quizzes, tests and other important academic information.
+        Everything you need to stay organised in one place.
+      </p>
+
+    </div>
+  </section>
+
+
+  <main class="container">
+
+    <!-- UPDATE CATEGORIES -->
+
+    <section class="category-section">
+
+      <div class="section-heading">
+        <h2>Explore Updates</h2>
+        <p>Choose the type of academic information you want to view.</p>
+      </div>
+
+      <div class="category-grid">
+
+        <button class="category-card" data-filter="timetable">
+          <div class="category-icon">📅</div>
+          <h3>Class Timetable</h3>
+          <p>View lecture schedules and class times.</p>
+        </button>
+
+        <button class="category-card" data-filter="assignment">
+          <div class="category-icon">📝</div>
+          <h3>Assignment Announcements</h3>
+          <p>Assignment instructions and submission deadlines.</p>
+        </button>
+
+        <button class="category-card" data-filter="lecture">
+          <div class="category-icon">📚</div>
+          <h3>Lecture Updates</h3>
+          <p>Lecture notices, changes and important information.</p>
+        </button>
+
+        <button class="category-card" data-filter="quiz">
+          <div class="category-icon">✍️</div>
+          <h3>Quiz Updates</h3>
+          <p>Upcoming quizzes and assessment announcements.</p>
+        </button>
+
+        <button class="category-card" data-filter="test">
+          <div class="category-icon">📋</div>
+          <h3>Test Updates</h3>
+          <p>Test schedules, instructions and notices.</p>
+        </button>
+
+        <button class="category-card" data-filter="general">
+          <div class="category-icon">📢</div>
+          <h3>General Announcements</h3>
+          <p>Other important academic announcements.</p>
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- TIMETABLE -->
+
+    <section class="timetable-section" id="timetable">
+
+      <div class="section-heading">
+        <h2>Class Timetable</h2>
+        <p>Keep track of your lectures and practical sessions.</p>
+      </div>
+
+      <div class="timetable-card">
+
+        <div class="timetable-placeholder">
+          <div class="icon">📅</div>
+          <h3>No timetable published yet</h3>
+          <p>
+            The official class timetable will appear here when it is
+            published by the CampusHub administrators.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ANNOUNCEMENTS -->
+
+    <section class="updates-section" id="announcements">
+
+      <div class="section-heading">
+        <h2>Latest Academic Updates</h2>
+        <p>Open an announcement to read its full details.</p>
+      </div>
+
+      <div class="filter-bar">
+
+        <button class="filter-btn active" data-filter="all">
+          All Updates
+        </button>
+
+        <button class="filter-btn" data-filter="assignment">
+          Assignments
+        </button>
+
+        <button class="filter-btn" data-filter="lecture">
+          Lectures
+        </button>
+
+        <button class="filter-btn" data-filter="quiz">
+          Quizzes
+        </button>
+
+        <button class="filter-btn" data-filter="test">
+          Tests
+        </button>
+
+        <button class="filter-btn" data-filter="general">
+          General
+        </button>
+
+      </div>
+
+
+      <div class="updates-list" id="updatesList">
+
+        <!-- SAMPLE ASSIGNMENT ANNOUNCEMENT -->
+
+        <details class="update-card" data-category="assignment">
+
+          <summary class="update-summary">
+
+            <div class="update-main">
+
+              <div class="update-labels">
+                <span class="tag tag-assignment">Assignment</span>
+                <span class="tag tag-sample">Sample announcement</span>
+                <span class="update-date">Example notice</span>
+              </div>
+
+              <h3>Mathematics 101 — Assignment Announcement</h3>
+
+              <p>
+                An illustrative assignment announcement. Open to read
+                the instructions and find the related learning materials.
+              </p>
+
+            </div>
+
+          </summary>
+
+          <div class="update-details">
+
+            <p>
+              <strong>Course:</strong> Mathematics 101
+            </p>
+
+            <p>
+              This is an example of how an assignment announcement will
+              appear on CampusHub. The actual assignment instructions
+              will be published here by an administrator.
+            </p>
+
+            <h4>Assignment instructions</h4>
+
+            <ul>
+              <li>The assignment questions will be provided here.</li>
+              <li>Students should follow the instructions from their lecturer.</li>
+              <li>Submission details and deadlines will be displayed in this section.</li>
+            </ul>
+
+            <div class="update-meta">
+              <span><strong>Course:</strong> Mathematics 101</span>
+              <span><strong>Status:</strong> Example notice</span>
+            </div>
+
+            <a
+              href="resources.html?course=mathematics&type=assignment-questions"
+              class="resource-btn">
+              View Assignment Materials →
+            </a>
+
+            <a
+              href="resources.html?course=mathematics&type=assignment-solutions"
+              class="resource-btn">
+              View Assignment Solutions →
+            </a>
+
+          </div>
+
+        </details>
+
+
+        <!-- SAMPLE LECTURE UPDATE -->
+
+        <details class="update-card" data-category="lecture">
+
+          <summary class="update-summary">
+
+            <div class="update-main">
+
+              <div class="update-labels">
+                <span class="tag tag-lecture">Lecture</span>
+                <span class="tag tag-sample">Sample announcement</span>
+              </div>
+
+              <h3>Lecture Update — Mathematics 101</h3>
+
+              <p>
+                An example of a lecture notice with room for schedule
+                changes and important lecturer information.
+              </p>
+
+            </div>
+
+          </summary>
+
+          <div class="update-details">
+
+            <p>
+              This is a sample lecture update. Official lecture
+              announcements, including changes to venues, times or
+              topics, will be published here.
+            </p>
+
+            <p>
+              Students should check this section regularly for
+              important information about their lectures.
+            </p>
+
+          </div>
+
+        </details>
+
+
+        <!-- SAMPLE QUIZ UPDATE -->
+
+        <details class="update-card" data-category="quiz">
+
+          <summary class="update-summary">
+
+            <div class="update-main">
+
+              <div class="update-labels">
+                <span class="tag tag-quiz">Quiz</span>
+                <span class="tag tag-sample">Sample announcement</span>
+              </div>
+
+              <h3>Upcoming Quiz — Statistics 101</h3>
+
+              <p>
+                An example of how quiz announcements and assessment
+                information will be displayed.
+              </p>
+
+            </div>
+
+          </summary>
+
+          <div class="update-details">
+
+            <p>
+              This is an illustrative quiz announcement.
+              Official quiz dates, topics, venues and instructions
+              will be published in this section.
+            </p>
+
+            <p>
+              Students should confirm the assessment details with
+              their lecturer.
+            </p>
+
+          </div>
+
+        </details>
+
+
+        <!-- SAMPLE TEST UPDATE -->
+
+        <details class="update-card" data-category="test">
+
+          <summary class="update-summary">
+
+            <div class="update-main">
+
+              <div class="update-labels">
+                <span class="tag tag-test">Test</span>
+                <span class="tag tag-sample">Sample announcement</span>
+              </div>
+
+              <h3>Test Announcement — Chemistry 101</h3>
+
+              <p>
+                An example of a test notice containing assessment
+                information and instructions.
+              </p>
+
+            </div>
+
+          </summary>
+
+          <div class="update-details">
+
+            <p>
+              This is a sample test announcement. The official
+              test date, topics, venue and other instructions
+              will be displayed here when published.
+            </p>
+
+          </div>
+
+        </details>
+
+
+        <!-- GENERAL ANNOUNCEMENT -->
+
+        <details class="update-card" data-category="general">
+
+          <summary class="update-summary">
+
+            <div class="update-main">
+
+              <div class="update-labels">
+                <span class="tag tag-general">General</span>
+                <span class="tag tag-sample">Sample announcement</span>
+              </div>
+
+              <h3>Welcome to CampusHub Academic Updates</h3>
+
+              <p>
+                This section will contain important academic
+                information and general student notices.
+              </p>
+
+            </div>
+
+          </summary>
+
+          <div class="update-details">
+
+            <p>
+              CampusHub brings important academic information
+              together in one place. Students can use this page
+              to follow announcements, schedules and assessment notices.
+            </p>
+
+          </div>
+
+        </details>
+
+      </div>
+
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="icon">📭</div>
+        <h3>No updates available</h3>
+        <p>
+          There are currently no announcements in this category.
+          Please check again later.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- RESOURCE LINK -->
+
+    <section class="updates-section">
+
+      <div class="section-heading">
+        <h2>Need Study Materials?</h2>
+        <p>
+          Find lecture notes, textbooks, past questions and
+          assignment materials in the CampusHub library.
+        </p>
+      </div>
+
+      <a href="resources.html" class="resource-btn">
+        Explore Academic Resources →
+      </a>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-content">
+
+        <div class="footer-brand">
+          <h3>🎓 CampusHub</h3>
+          <p>
+            Your academic life, organised.
+            Access academic resources and stay informed
+            throughout your university journey.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="courses.html">Courses</a>
+          <a href="resources.html">Resources</a>
+          <a href="updates.html">Updates</a>
+          <a href="about.html">About Us</a>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © 2026 CampusHub. All rights reserved.
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <script>
+
+    // MOBILE NAVIGATION
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+
+      const isOpen = navLinks.classList.toggle("show");
+
+      menuBtn.setAttribute("aria-expanded", isOpen);
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+
+    });
+
+
+    // UPDATE FILTERING
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const categoryCards = document.querySelectorAll(".category-card");
+    const updateCards = document.querySelectorAll(".update-card");
+    const emptyState = document.getElementById("emptyState");
+
+    function filterUpdates(category) {
+
+      let visibleCount = 0;
+
+      updateCards.forEach(card => {
+
+        const matches =
+          category === "all" ||
+          card.dataset.category === category;
+
+        card.hidden = !matches;
+
+        if (matches) {
+          visibleCount++;
+        }
+
+      });
+
+      emptyState.hidden = visibleCount !== 0;
+
+      filterButtons.forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.filter === category
+        );
+      });
+
+      categoryCards.forEach(card => {
+        card.classList.toggle(
+          "selected",
+          card.dataset.filter === category
+        );
+      });
+
+    }
+
+
+    // FILTER BUTTONS
+
+    filterButtons.forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        filterUpdates(button.dataset.filter);
+
+      });
+
+    });
+
+
+    // CATEGORY CARDS
+
+    categoryCards.forEach(card => {
+
+      card.addEventListener("click", () => {
+
+        const category = card.dataset.filter;
+
+        if (category === "timetable") {
+
+          document.getElementById("timetable").scrollIntoView({
+            behavior: "smooth"
+          });
+
+          filterUpdates("all");
+
+          return;
+        }
+
+        filterUpdates(category);
+
+        document.getElementById("announcements").scrollIntoView({
+          behavior: "smooth"
+        });
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore 100-level academic courses and past questions on CampusHub for ESUT students.">
+    <meta name="theme-color" content="#142c4d">
+
+    <title>Courses | CampusHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #142c4d;
+            --blue: #2563eb;
+            --light-blue: #eff6ff;
+            --text: #172b49;
+            --muted: #64748b;
+            --background: #f7f9fc;
+            --white: #ffffff;
+            --border: #e5eaf1;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--background);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .section {
+            width: min(1100px, 90%);
+            margin: auto;
+            padding: 50px 0;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: var(--navy);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo {
+            background: white;
+            color: var(--navy);
+            border-radius: 7px;
+            padding: 5px 8px;
+            font-size: 19px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav a {
+            color: #d8e2ef;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: white;
+        }
+
+        .ham {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 26px;
+        }
+
+        /* HERO */
+
+        .page-hero {
+            background: var(--navy);
+            color: white;
+            padding: 65px 5% 75px;
+        }
+
+        .hero-content {
+            width: min(1100px, 100%);
+            margin: auto;
+        }
+
+        .intro {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 17px;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(34px, 5vw, 48px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .page-hero h1 span {
+            color: #60a5fa;
+        }
+
+        .page-hero p {
+            color: #cbd5e1;
+            max-width: 560px;
+            font-size: 15px;
+        }
+
+        /* BREADCRUMB */
+
+        .breadcrumb {
+            display: flex;
+            gap: 9px;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .breadcrumb a {
+            color: var(--blue);
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .section-heading h2 {
+            font-size: 25px;
+            margin: 5px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .level-badge {
+            background: var(--light-blue);
+            color: var(--blue);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* SEARCH */
+
+        .search-area {
+            margin-top: -25px;
+            position: relative;
+        }
+
+        .search-box {
+            background: white;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 18px;
+            border-radius: 11px;
+            box-shadow: 0 8px 25px #142c4d0d;
+        }
+
+        .search-box span {
+            font-size: 25px;
+            color: var(--muted);
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            padding: 13px 0;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .search-feedback {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 12px;
+            min-height: 18px;
+        }
+
+        /* COURSE GRID */
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .course-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 23px;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px #142c4d12;
+        }
+
+        .course-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 17px;
+        }
+
+        .blue {
+            background: #eff6ff;
+        }
+
+        .purple {
+            background: #f3e8ff;
+        }
+
+        .orange {
+            background: #fff7ed;
+        }
+
+        .green {
+            background: #dcfce7;
+        }
+
+        .course-card h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .course-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .course-link {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .course-link:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .empty-state {
+            display: none;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 35px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .empty-state span {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        /* PAST QUESTIONS */
+
+        .past-section {
+            border-top: 1px solid var(--border);
+        }
+
+        .past-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 28px;
+        }
+
+        .past-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .past-icon {
+            width: 55px;
+            height: 55px;
+            flex-shrink: 0;
+            background: #fff7ed;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .past-top h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .past-top p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .past-toggle {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .past-toggle:hover {
+            background: #1d4ed8;
+        }
+
+        .past-subjects {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .past-subjects h4 {
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        .subject-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .subject-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            padding: 13px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+            transition: background .2s;
+        }
+
+        .subject-link:hover {
+            background: var(--light-blue);
+            color: var(--blue);
+        }
+
+        .subject-link span:last-child {
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        /* RESOURCE BANNER */
+
+        .resource-banner {
+            background: #eaf2ff;
+            border-radius: 16px;
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .resource-banner h2 {
+            font-size: 23px;
+            margin: 7px 0;
+        }
+
+        .resource-banner p {
+            color: var(--muted);
+            font-size: 13px;
+            max-width: 500px;
+        }
+
+        .primary-btn {
+            background: var(--blue);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: var(--navy);
+            color: white;
+            padding: 40px 5% 20px;
+        }
+
+        .footer-brand span {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .footer-brand p {
+            color: #cbd5e1;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #ffffff25;
+            margin-top: 30px;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #cbd5e1;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .course-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .header {
+                padding: 14px 5%;
+            }
+
+            .ham {
+                display: block;
+                position: relative;
+                z-index: 102;
+            }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--navy);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px 5% 30px;
+                gap: 22px;
+            }
+
+            .nav.active {
+                display: flex;
+            }
+
+            .nav a {
+                font-size: 16px;
+                width: 100%;
+            }
+
+            .page-hero {
+                padding: 50px 5% 65px;
+            }
+
+            .section {
+                padding: 42px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 22px;
+            }
+
+            .course-grid,
+            .subject-list {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .section-heading {
+                align-items: flex-start;
+            }
+
+            .course-card {
+                padding: 19px;
+            }
+
+            .past-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <a href="index.html" class="brand">
+            <span class="logo">🎓</span>
+            <span>CampusHub</span>
+        </a>
+
+        <button class="ham"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="main-nav">
+            ☰
+        </button>
+
+        <nav class="nav" id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="courses.html" class="active" aria-current="page">Courses</a>
+            <a href="resources.html">Resources</a>
+            <a href="updates.html">Updates</a>
+            <a href="about.html">About</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="page-hero">
+
+            <div class="hero-content">
+
+                <span class="intro">YOUR ACADEMIC DIRECTORY</span>
+
+                <h1>
+                    Explore your
+                    <span>courses.</span>
+                </h1>
+
+                <p>
+                    Find your 100-level courses, explore available
+                    learning materials and access past questions
+                    to support your academic journey.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+
+        <section class="section search-area">
+
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>›</span>
+                <span>Courses</span>
+            </div>
+
+            <div class="search-box">
+                <span>⌕</span>
+
+                <input
+                    type="search"
+                    id="course-search"
+                    placeholder="Search for a course..."
+                    aria-label="Search courses">
+            </div>
+
+            <p class="search-feedback"
+                id="search-feedback"
+                aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- COURSE DIRECTORY -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">100 LEVEL</span>
+
+                    <h2>Your courses</h2>
+
+                    <p>
+                        Select a course to explore its learning materials.
+                    </p>
+                </div>
+
+                <span class="level-badge">100 Level</span>
+
+            </div>
+
+
+            <div class="course-grid" id="course-grid">
+
+                <!-- MATHEMATICS -->
+
+                <article class="course-card searchable"
+                    data-search="mathematics math 101 algebra calculus">
+
+                    <div class="course-icon purple">📐</div>
+
+                    <h3>Mathematics 101</h3>
+
+                    <p>
+                        Explore mathematics notes, textbooks,
+                        practice materials and past questions.
+                    </p>
+
+                    <a class="course-link"
+                        href="resources.html?course=mathematics">
+                        Explore materials →
+                    </a>
+
+                </article>
+
+
+                <!-- GST / ENGLISH -->
+
+                <article class="course-card searchable"
+                    data-search="english gst 111 communication general studies">
+
+                    <div class="course-icon blue">📚</div>
+
+                    <h3>GST 111 (English)</h3>
+
+                    <p>
+                        Explore English and communication
+                        learning materials.
+                    </p>
+
+                    <a class="course-link"
+                        href="resources.html?course=gst-111">
+                        Explore materials →
+                    </a>
+
+                </article>
+
+
+                <!-- STATISTICS -->
+
+                <article class="course-card searchable"
+                    data-search="statistics stats 101 data probability">
+
+                    <div class="course-icon green">📊</div>
+
+                    <h3>Statistics 101</h3>
+
+                    <p>
+                        Access statistics notes, learning
+                        materials and practice questions.
+                    </p>
+
+                    <a class="course-link"
+                        href="resources.html?course=statistics">
+                        Explore materials →
+                    </a>
+
+                </article>
+
+
+                <!-- CHEMISTRY -->
+
+                <article class="course-card searchable"
+                    data-search="chemistry chem 101 reactions atoms">
+
+                    <div class="course-icon orange">🧪</div>
+
+                    <h3>Chemistry 101</h3>
+
+                    <p>
+                        Explore chemistry notes, textbooks
+                        and other study materials.
+                    </p>
+
+                    <a class="course-link"
+                        href="resources.html?course=chemistry">
+                        Explore materials →
+                    </a>
+
+                </article>
+
+
+                <!-- PHYSICS PRACTICAL -->
+
+                <article class="course-card searchable"
+                    data-search="physics practical laboratory experiments">
+
+                    <div class="course-icon blue">⚛️</div>
+
+                    <h3>Physics Practical</h3>
+
+                    <p>
+                        Access physics practical notes,
+                        experiment guides and related materials.
+                    </p>
+
+                    <a class="course-link"
+                        href="resources.html?course=physics-practical">
+                        Explore materials →
+                    </a>
+
+                </article>
+
+
+                <!-- CHEMISTRY PRACTICAL -->
+
+                <article class="course-card searchable"
+                    data-search="chemistry practical laboratory experiments">
+
+                    <div class="course-icon green">🔬</div>
+
+                    <h3>Chemistry Practical</h3>
+
+                    <p>
+                        Explore chemistry practical guides,
+                        notes and laboratory materials.
+                    </p>
+
+                    <a class="course-link"
+                        href="resources.html?course=chemistry-practical">
+                        Explore materials →
+                    </a>
+
+                </article>
+
+
+                <!-- PARASITOLOGY -->
+
+                <article class="course-card searchable"
+                    data-search="parasitology parasites biology">
+
+                    <div class="course-icon purple">🧬</div>
+
+                    <h3>Parasitology</h3>
+
+                    <p>
+                        Explore available parasitology
+                        learning materials and notes.
+                    </p>
+
+                    <a class="course-link"
+                        href="resources.html?course=parasitology">
+                        Explore materials →
+                    </a>
+
+                </article>
+
+            </div>
+
+
+            <div class="empty-state" id="empty-state">
+                <span>🔎</span>
+                No matching courses found.
+                <p>Try searching with another keyword.</p>
+            </div>
+
+        </section>
+
+
+        <!-- PAST QUESTIONS -->
+
+        <section class="section past-section" id="past-questions">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">PRACTICE AND PREPARATION</span>
+
+                    <h2>Past questions</h2>
+
+                    <p>
+                        Choose a subject to explore its available
+                        past questions and practice materials.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="past-card">
+
+                <div class="past-top">
+
+                    <div class="past-icon">📝</div>
+
+                    <div>
+                        <h3>Past Questions Library</h3>
+
+                        <p>
+                            Prepare for assessments by exploring
+                            past questions organised by subject.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <details>
+
+                    <summary class="past-toggle">
+                        Browse past questions →
+                    </summary>
+
+
+                    <div class="past-subjects">
+
+                        <h4>Select a subject</h4>
+
+                        <div class="subject-list">
+
+                            <a class="subject-link"
+                                href="resources.html?course=mathematics&type=past-questions">
+                                <span>Mathematics 101</span>
+                                <span>→</span>
+                            </a>
+
+                            <a class="subject-link"
+                                href="resources.html?course=gst-111&type=past-questions">
+                                <span>GST 111 (English)</span>
+                                <span>→</span>
+                            </a>
+
+                            <a class="subject-link"
+                                href="resources.html?course=statistics&type=past-questions">
+                                <span>Statistics 101</span>
+                                <span>→</span>
+                            </a>
+
+                            <a class="subject-link"
+                                href="resources.html?course=chemistry&type=past-questions">
+                                <span>Chemistry 101</span>
+                                <span>→</span>
+                            </a>
+
+                            <a class="subject-link"
+                                href="resources.html?course=physics-practical&type=past-questions">
+                                <span>Physics Practical</span>
+                                <span>→</span>
+                            </a>
+
+                            <a class="subject-link"
+                                href="resources.html?course=chemistry-practical&type=past-questions">
+                                <span>Chemistry Practical</span>
+                                <span>→</span>
+                            </a>
+
+                            <a class="subject-link"
+                                href="resources.html?course=parasitology&type=past-questions">
+                                <span>Parasitology</span>
+                                <span>→</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESOURCE BANNER -->
+
+        <section class="section">
+
+            <div class="resource-banner">
+
+                <div>
+
+                    <span class="eyebrow">YOUR LEARNING SPACE</span>
+
+                    <h2>Looking for study materials?</h2>
+
+                    <p>
+                        Visit the CampusHub resource library to
+                        explore lecture notes, PDFs, textbooks,
+                        screenshots and other academic materials.
+                    </p>
+
+                </div>
+
+                <a href="resources.html" class="primary-btn">
+                    Explore resources →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <a href="index.html">
+                <span>🎓 CampusHub</span>
+            </a>
+
+            <p>
+                Making academic information easier to access.
+            </p>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="year"></span> CampusHub.
+                Built for students.
+            </p>
+
+            <p>
+                ESUT · Faculty of Physical Sciences
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const ham = document.querySelector('.ham');
+        const nav = document.querySelector('.nav');
+
+        ham.addEventListener('click', () => {
+
+            nav.classList.toggle('active');
+
+            const isOpen = nav.classList.contains('active');
+
+            ham.textContent = isOpen ? '✕' : '☰';
+
+            ham.setAttribute('aria-expanded', isOpen);
+
+            ham.setAttribute(
+                'aria-label',
+                isOpen ? 'Close navigation' : 'Open navigation'
+            );
+
+        });
+
+
+        // CLOSE MOBILE NAVIGATION
+
+        nav.querySelectorAll('a').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                nav.classList.remove('active');
+
+                ham.textContent = '☰';
+
+                ham.setAttribute('aria-expanded', 'false');
+
+                ham.setAttribute('aria-label', 'Open navigation');
+
+            });
+
+        });
+
+
+        document.addEventListener('keydown', event => {
+
+            if (event.key === 'Escape') {
+
+                nav.classList.remove('active');
+
+                ham.textContent = '☰';
+
+                ham.setAttribute('aria-expanded', 'false');
+
+                ham.setAttribute('aria-label', 'Open navigation');
+
+            }
+
+        });
+
+
+        // COURSE SEARCH
+
+        const searchInput = document.querySelector('#course-search');
+
+        const courseCards = document.querySelectorAll('.searchable');
+
+        const feedback = document.querySelector('#search-feedback');
+
+        const emptyState = document.querySelector('#empty-state');
+
+        searchInput.addEventListener('input', () => {
+
+            const searchValue = searchInput.value.toLowerCase().trim();
+
+            let visibleItems = 0;
+
+            courseCards.forEach(card => {
+
+                const content = (
+                    card.textContent + ' ' +
+                    card.dataset.search
+                ).toLowerCase();
+
+                const matches = content.includes(searchValue);
+
+                card.classList.toggle('hidden', !matches);
+
+                if (matches) {
+                    visibleItems++;
+                }
+
+            });
+
+
+            if (searchValue === '') {
+
+                feedback.textContent = '';
+
+                emptyState.style.display = 'none';
+
+            } else if (visibleItems === 0) {
+
+                feedback.textContent = 'No matching courses found.';
+
+                emptyState.style.display = 'block';
+
+            } else {
+
+                feedback.textContent =
+                    visibleItems + ' matching course(s) found.';
+
+                emptyState.style.display = 'none';
+
+            }
+
+        });
+
+
+        // AUTOMATIC COPYRIGHT YEAR
+
+        document.querySelector('#year').textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
