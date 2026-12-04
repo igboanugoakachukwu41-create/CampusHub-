@@ -1,6 +1,7 @@
 
-const SUPABASE_URL = "YOUR_PROJECT_URL";
-const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://yhhgegfktrkctcrjwzty.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_mLK5TUIJgFyp06y_a_Pw9Q_NBR2M1kI";
 
 const { createClient } = window.supabase;
 
@@ -10,3 +11,5 @@ const campusHubDB = createClient(
 );
 
 window.campusHubDB = campusHubDB;
+
+console.log("CampusHub Supabase initialized!");
